@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pozvánka na večeři</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --cream: #FAF7F2; --warm: #F0EAE0; --accent: #C4714A;
+  --accent-light: #E8C4B0; --dark: #2A1F1A; --muted: #8A7060; --card-bg: #FFFCF8;
+}
+body {
+  min-height: 100vh; background: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  display: flex; align-items: center; justify-content: center;
+  padding: 2rem 1rem; overflow-x: hidden;
+}
+body::before {
+  content: ''; position: fixed; top: -40%; right: -20%;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, #E8C4B055 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+body::after {
+  content: ''; position: fixed; bottom: -30%; left: -15%;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, #C4714A22 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+.container { position: relative; z-index: 1; width: 100%; max-width: 480px; }
+.slide { display: none; animation: fadeUp 0.45s cubic-bezier(0.22,1,0.36,1) forwards; }
+.slide.active { display: block; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.card {
+  background: var(--card-bg); border: 1px solid #E8DDD4;
+  border-radius: 24px; padding: 2.75rem 2.25rem 2.25rem;
+  text-align: center;
+  box-shadow: 0 2px 40px rgba(196,113,74,0.08), 0 1px 8px rgba(0,0,0,0.04);
+}
+.tag {
+  display: inline-block; font-size: 11px; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); background: #F5E8DF;
+  padding: 4px 14px; border-radius: 100px; margin-bottom: 1.5rem;
+}
+.emoji { font-size: 52px; display: block; margin-bottom: 1.25rem; line-height: 1; }
+h1 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 400; color: var(--dark); line-height: 1.45; margin-bottom: 0.75rem; }
+.sub { font-size: 14px; color: var(--muted); line-height: 1.65; margin-bottom: 2rem; }
+.sub strong { color: var(--dark); font-weight: 500; }
+.btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  padding: 11px 28px; border-radius: 100px;
+  font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+  cursor: pointer; border: 1.5px solid #D9CFC6;
+  background: transparent; color: var(--muted);
+  transition: all 0.18s ease; user-select: none;
+}
+.btn:hover { background: var(--warm); color: var(--dark); border-color: #C4BAB0; }
+.btn-yes { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-yes:hover { background: #B5633E; border-color: #B5633E; }
+.divider { width: 40px; height: 1px; background: var(--accent-light); margin: 1.5rem auto; }
+.shake { animation: shake 0.5s ease; }
+@keyframes shake {
+  0%,100% { transform: translateX(0) rotate(0); }
+  15%  { transform: translateX(-7px) rotate(-1.5deg); }
+  30%  { transform: translateX(7px) rotate(1.5deg); }
+  45%  { transform: translateX(-5px) rotate(-1deg); }
+  60%  { transform: translateX(5px) rotate(1deg); }
+  75%  { transform: translateX(-3px); }
+  90%  { transform: translateX(3px); }
+}
+.progress { display: flex; gap: 6px; justify-content: center; margin-bottom: 1.75rem; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: #E0D6CE; transition: background 0.3s; }
+.dot.done { background: var(--accent); }
+.final-line { font-size: 12px; color: var(--muted); margin-top: 1.25rem; font-style: italic; }
+.info-box {
+  background: #F5E8DF; border-radius: 14px; padding: 1rem 1.25rem;
+  margin: 0 0 1.75rem; font-size: 13px; color: var(--muted); line-height: 1.6;
+}
+.info-box strong { color: var(--accent); }
+.number-link { 
+  font-family: 'Playfair Display', serif; font-size: 20px; 
+  color: var(--accent); letter-spacing: 0.05em; display: block; margin: 0.5rem 0 1.5rem;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- SLIDE 0 — Vstupní -->
+<div class="slide active" id="s0">
+  <div class="card">
+    <span class="emoji">🕯️</span>
+    <h1>Tento dotazník je určen<br>pro <em>Emičku Š.</em></h1>
+    <div class="divider"></div>
+    <p class="sub">Věnujte mu prosím chvíli pozornosti.</p>
+    <div class="btn-row">
+      <button class="btn btn-yes" onclick="next(1)">Začít →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 1 — Úvod -->
+<div class="slide" id="s1">
+  <div class="card">
+    <div class="progress" id="prog1"></div>
+    <span class="tag">Otázka 1 / 7</span>
+    <span class="emoji">🍽️</span>
+    <h1>Filip by vás rád vzal<br>na <em>večeři do restaurace</em></h1>
+    <p class="sub">Jeden z pražských večerů, který má tentokrát celý v rukou on. Program, místo i detaily — vše zařízeno.</p>
+    <p class="sub">Jste připravena?</p>
+    <div class="btn-row">
+      <button class="btn btn-yes" onclick="next(2)">Jsem připravena</button>
+      <button class="btn" id="no1" onclick="shake('no1')">Nejsem</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 2 — Datum -->
+<div class="slide" id="s2">
+  <div class="card">
+    <div class="progress" id="prog2"></div>
+    <span class="tag">Otázka 2 / 7</span>
+    <span class="emoji">📅</span>
+    <h1>Večeře v restauraci proběhne<br><em>v pondělí 7. července od 21:00</em></h1>
+    <p class="sub">Máte tento večer volno?</p>
+    <div class="btn-row">
+      <button class="btn btn-yes" onclick="next(3)">Mám volno</button>
+      <button class="btn" id="no2" onclick="shake('no2')">Nemám</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3 — Lokace -->
+<div class="slide" id="s3">
+  <div class="card">
+    <div class="progress" id="prog3"></div>
+    <span class="tag">Otázka 3 / 7</span>
+    <span class="emoji">📍</span>
+    <h1>Název restaurace je<br><em>přísně tajný</em></h1>
+    <p class="sub">Filip ji vybral s konkrétním důvodem — a chce vás tam vzít jako první. Nevadí vám trochu tajemství?</p>
+    <div class="btn-row">
+      <button class="btn btn-yes" onclick="next(4)">Nevadí mi to</button>
+      <button class="btn" id="no3" onclick="shake('no3')">Chci vědět hned</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 4 — Outfit -->
+<div class="slide" id="s4">
+  <div class="card">
+    <div class="progress" id="prog4"></div>
+    <span class="tag">Otázka 4 / 7</span>
+    <span class="emoji">🖤</span>
+    <h1>Dress code: <em>formální</em><br>— jak jste na to u vás zvyklá</h1>
+    <p class="sub">Upozornění: Filip si vás během večeře hodlá vyfotit.<br>Připravte se podle toho.</p>
+    <div class="btn-row">
+      <button class="btn btn-yes" onclick="next(5)">Počítám s tím</button>
+      <button class="btn" id="no4" onclick="shake('no4')">To nejde</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5 — Spicy aktivita -->
+<div class="slide" id="s5">
+  <div class="card">
+    <div class="progress" id="prog5"></div>
+    <span class="tag">Otázka 5 / 7</span>
+    <span class="emoji">🔥</span>
+    <h1>Po večeři se vrátíme<br><em>na hotel</em></h1>
+    <p class="sub">Součástí večera je také aktivita, jejíž podrobnosti budou sděleny až osobně — ve správný čas, na správném místě.<br><br>Souhlasíte s celým programem?</p>
+    <div class="btn-row">
+      <button class="btn btn-yes" onclick="next(6)">Souhlasím 🙂</button>
+      <button class="btn" id="no5" onclick="shake('no5')">Nesouhlasím</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 6 — Kontakt -->
+<div class="slide" id="s6">
+  <div class="card">
+    <div class="progress" id="prog6"></div>
+    <span class="tag">Otázka 6 / 7</span>
+    <span class="emoji">💬</span>
+    <h1>Veškeré poznámky a dotazy<br><em>směřujte na iMessage</em></h1>
+    <span class="number-link">607 245 543</span>
+    <p class="sub">Filip je k dispozici. Odpovídá rychle — většinou.</p>
+    <div class="btn-row">
+      <button class="btn btn-yes" onclick="next(7)">Beru na vědomí</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 7 — Závěr -->
+<div class="slide" id="s7">
+  <div class="card">
+    <div class="progress" id="prog7"></div>
+    <span class="tag">Otázka 7 / 7</span>
+    <span class="emoji">🥂</span>
+    <h1>Emo, přijímáte tuto<br><em>pozvánku na večeři?</em></h1>
+    <div class="btn-row">
+      <button class="btn btn-yes" onclick="next(8)">Přijímám ✓</button>
+      <button class="btn" id="no7" onclick="shake('no7')">Nepřijímám</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 8 — Výsledek -->
+<div class="slide" id="s8">
+  <div class="card">
+    <span class="emoji">🕯️</span>
+    <h1>Těším se na vás.<br><em>Pondělí 7. července, 21:00.</em></h1>
+    <div class="divider"></div>
+    <p class="sub">Detaily k vyzvednutí a místu obdržíte včas.<br>Do té doby — žádné otázky. Jen se těšte.</p>
+    <p class="final-line">— Filip</p>
+  </div>
+</div>
+
+</div>
+<script>
+const TOTAL = 7;
+function dots(current) {
+  let h = '';
+  for(let i=1;i<=TOTAL;i++) h += `<div class="dot${i<=current?' done':''}"></div>`;
+  return h;
+}
+for(let i=1;i<=TOTAL;i++){
+  const el = document.getElementById('prog'+i);
+  if(el) el.innerHTML = dots(i-1);
+}
+function next(n) {
+  document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function shake(id) {
+  const btn = document.getElementById(id);
+  btn.classList.remove('shake');
+  void btn.offsetWidth;
+  btn.classList.add('shake');
+  btn.addEventListener('animationend', () => btn.classList.remove('shake'), {once:true});
+}
+</script>
+</body>
+</html>
